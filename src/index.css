@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-forest-950: #041D14;
+  --color-forest-900: #062C1E;
+  --color-forest-800: #0B3D2A;
+  --color-forest-700: #0F5239;
+  --color-forest-600: #136B4A;
+  --color-emerald-signal: #10B981;
+  --color-paper: #FAFBF9;
+  --color-surface: #F2F5F1;
+  --color-rule: #DCE4DE;
+  --color-ink: #0B1712;
+  --color-ink-muted: #4A5D54;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Subtle architectural grid background utility */
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, rgba(6, 44, 30, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 44, 30, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-arch-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Custom subtle range input for Risk Calculator */
+input[type="range"].hezii-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].hezii-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].hezii-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  height: 16px;
+  width: 16px;
+  border-radius: 2px;
+  background: #34D399;
+  border: 2px solid #062C1E;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].hezii-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
