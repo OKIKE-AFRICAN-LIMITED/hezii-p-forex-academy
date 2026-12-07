@@ -82,6 +82,8 @@ export function EventsPage() {
   return (
     <>
       <PageHeader
+        variant="campus-movement"
+        chapterCode="05"
         eyebrow="Summits, Workshops & Live Labs"
         title="Academy Events & Live Gatherings"
         description="Register online for flagship Hezii_P summits, prop-firm workshops, and live execution bootcamps—complete with instant payment confirmation and QR-coded attendance tickets."

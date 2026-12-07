@@ -36,6 +36,8 @@ export function BlogPage() {
   return (
     <>
       <PageHeader
+        variant="journal"
+        chapterCode="07"
         eyebrow="Research Desk & Editorial"
         title="Hezii_P Forex Academy Blog"
         description="Institutional research, educational articles, trading psychology playbooks, weekly market updates, Forex tips, academy news, and long-term investment guides."

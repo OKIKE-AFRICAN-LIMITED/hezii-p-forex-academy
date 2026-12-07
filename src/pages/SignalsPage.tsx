@@ -48,27 +48,45 @@ export function SignalsPage() {
   return (
     <>
       <PageHeader
+        variant="dark-desk"
+        chapterCode="04"
         eyebrow="Hezii_P Institutional Signals Desk"
         title="High-Conviction FX & Gold Trade Alerts"
         description="Structured institutional setups delivered directly to VIP Telegram—complete with exact Entry, Stop Loss, multi-tier Take Profit levels, and disciplined Risk Management notes."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Signals' }]}
+        actions={
+          <button
+            type="button"
+            onClick={() =>
+              openCheckout({
+                title: 'Quarterly Institutional Pass',
+                category: 'Signals',
+                amountUsd: 149,
+              })
+            }
+            className="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-[#041D14] font-semibold text-[13.5px] px-5 py-3 rounded-[3px] transition-colors cursor-pointer"
+          >
+            Subscribe to VIP Signals
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        }
         aside={
-          <div className="bg-white border border-[#DCE4DE] rounded-[4px] p-5 grid grid-cols-3 gap-4 min-w-[290px]">
+          <div className="bg-white/[0.06] border border-white/15 rounded-[4px] p-5 grid grid-cols-3 gap-4 min-w-[290px]">
             <div>
-              <div className="font-serif text-[28px] leading-none text-[#062C1E]">74%</div>
-              <div className="text-[10px] font-mono uppercase text-[#4A5D54] mt-1">
+              <div className="font-serif text-[28px] leading-none text-white">74%</div>
+              <div className="text-[10px] font-mono uppercase text-white/60 mt-1">
                 90-Day Win Rate
               </div>
             </div>
             <div>
-              <div className="font-serif text-[28px] leading-none text-[#0D6B48]">1:2.7</div>
-              <div className="text-[10px] font-mono uppercase text-[#4A5D54] mt-1">
+              <div className="font-serif text-[28px] leading-none text-emerald-300">1:2.7</div>
+              <div className="text-[10px] font-mono uppercase text-white/60 mt-1">
                 Avg R:R Ratio
               </div>
             </div>
             <div>
-              <div className="font-serif text-[28px] leading-none text-[#062C1E]">+1,420</div>
-              <div className="text-[10px] font-mono uppercase text-[#4A5D54] mt-1">
+              <div className="font-serif text-[28px] leading-none text-white">+1,420</div>
+              <div className="text-[10px] font-mono uppercase text-white/60 mt-1">
                 Net Pips (Q4)
               </div>
             </div>

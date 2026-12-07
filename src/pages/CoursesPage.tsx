@@ -56,10 +56,37 @@ export function CoursesPage(_props: CoursesPageProps) {
   return (
     <>
       <PageHeader
+        variant="editorial-split"
+        chapterCode="02"
         eyebrow={`Academy Courses · ${courses.length} Levels · 10 Modules · ${totalLessons} Lessons`}
         title="Structured Forex Trading Courses"
         description="Each course level is separated with its complete overview, duration, requirements, full numbered curriculum, benefits, transparent pricing, and instant online enrollment."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Courses' }]}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                openCheckout({
+                  title: 'Beginners Level Courses',
+                  category: 'Course',
+                  amountUsd: 149,
+                  courseId: 'beginner',
+                })
+              }
+              className="inline-flex items-center gap-2 bg-[#062C1E] hover:bg-[#0B3D2A] text-white text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Enroll Beginners Track ($149)
+              <ArrowRight className="w-4 h-4 text-emerald-300" />
+            </button>
+            <Link
+              to="/mentorship"
+              className="inline-flex items-center gap-2 bg-[#FAFBF9] hover:bg-[#EDF5F0] text-[#062C1E] border border-[#062C1E] text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors"
+            >
+              Compare Mentorship Tiers
+            </Link>
+          </>
+        }
         aside={
           <div className="bg-white border border-[#DCE4DE] rounded-[4px] p-5 min-w-[260px]">
             <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#4A5D54]">

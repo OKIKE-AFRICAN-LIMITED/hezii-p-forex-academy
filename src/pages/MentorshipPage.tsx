@@ -62,10 +62,30 @@ export function MentorshipPage({ onOpenApply }: MentorshipPageProps) {
   return (
     <>
       <PageHeader
+        variant="editorial-split"
+        chapterCode="03"
         eyebrow="Mentorship & Live Desk Coaching"
         title="Practical Mentorship Built for Real Consistency"
         description="Courses teach you the rules—mentorship builds the operator. Train directly alongside Hezii_P instructors through weekly sessions, 1-on-1 coaching, journal audits, and verified certification."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Mentorship' }]}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => onOpenApply('cohort')}
+              className="inline-flex items-center gap-2 bg-[#062C1E] hover:bg-[#0B3D2A] text-white text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Apply for Executive Cohort
+              <ArrowRight className="w-4 h-4 text-emerald-300" />
+            </button>
+            <Link
+              to="/courses"
+              className="inline-flex items-center gap-2 bg-[#FAFBF9] hover:bg-[#EDF5F0] text-[#062C1E] border border-[#062C1E] text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors"
+            >
+              Inspect Full Curriculum
+            </Link>
+          </>
+        }
         aside={
           <Link
             to="/verify-certificate"

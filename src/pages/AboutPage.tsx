@@ -31,10 +31,29 @@ export function AboutPage() {
   return (
     <>
       <PageHeader
+        variant="institutional"
+        chapterCode="01"
         eyebrow="About Hezii_P Forex Academy · Est. 2022"
         title="Building disciplined, results-driven currency traders since 2022."
         description="Founded in 2022, Hezii_P Forex Academy exists to replace retail trading hype with institutional structure, practical mentorship, and a supportive global trading community."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'About Us' }]}
+        actions={
+          <>
+            <Link
+              to="/courses"
+              className="inline-flex items-center gap-2 bg-[#062C1E] hover:bg-[#0B3D2A] text-white text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors"
+            >
+              Explore All 43 Lessons
+              <ArrowRight className="w-4 h-4 text-emerald-300" />
+            </Link>
+            <Link
+              to="/mentorship"
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#EDF5F0] text-[#062C1E] border border-[#062C1E] text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors"
+            >
+              View Mentorship
+            </Link>
+          </>
+        }
         aside={
           <div className="bg-white border border-[#DCE4DE] rounded-[4px] p-5 grid grid-cols-2 gap-4 min-w-[260px]">
             <div>

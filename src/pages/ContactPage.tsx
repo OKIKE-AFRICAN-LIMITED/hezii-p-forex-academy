@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { SITE_CONFIG } from '../data/academy';
+import { supabase } from '../lib/supabase';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -18,8 +19,16 @@ export function ContactPage() {
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (supabase) {
+      await supabase.from('contact_messages').insert({
+        full_name: name.trim(),
+        email: email.trim(),
+        subject,
+        message: message.trim(),
+      });
+    }
     setSent(true);
     setName('');
     setEmail('');
@@ -29,10 +38,32 @@ export function ContactPage() {
   return (
     <>
       <PageHeader
+        variant="journal"
+        chapterCode="08"
         eyebrow="Admissions & Official Desk"
         title="Contact Hezii_P Forex Academy"
         description="Speak directly with our admissions desk via phone, WhatsApp, email, or visit our Victoria Island office during business hours."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
+        actions={
+          <>
+            <a
+              href={SITE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-[13.5px] font-medium px-5 py-3 rounded-[3px] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Message on WhatsApp
+            </a>
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#EDF5F0] text-[#062C1E] border border-[#062C1E] text-[13.5px] font-mono font-medium px-5 py-3 rounded-[3px] transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#0D6B48]" />
+              Call {SITE_CONFIG.phone}
+            </a>
+          </>
+        }
       />
 
       <section className="py-16 bg-[#FAFBF9]">

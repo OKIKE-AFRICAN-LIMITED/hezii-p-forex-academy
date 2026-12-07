@@ -42,21 +42,32 @@ export function CampusTourPage() {
   return (
     <>
       <PageHeader
+        variant="campus-movement"
+        chapterCode="06"
         eyebrow="The Hezii_P University Movement"
         title="Empowering University Campuses With Real Financial Literacy"
         description="We take structured Forex education, risk management workshops, and full mentorship scholarships directly to university auditoriums—equipping the next generation of disciplined traders."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Campus Tour' }]}
+        actions={
+          <a
+            href="#campus-register"
+            className="inline-flex items-center gap-2 bg-amber-300 hover:bg-amber-200 text-[#041D14] font-semibold text-[13.5px] px-5 py-3 rounded-[3px] transition-colors"
+          >
+            <GraduationCap className="w-4 h-4" />
+            Reserve Free Student Pass
+          </a>
+        }
         aside={
-          <div className="bg-white border border-[#DCE4DE] rounded-[4px] p-5 grid grid-cols-2 gap-4 min-w-[260px]">
+          <div className="bg-white/[0.08] border border-amber-300/25 rounded-[4px] p-5 grid grid-cols-2 gap-4 min-w-[260px]">
             <div>
-              <div className="font-serif text-[30px] leading-none text-[#062C1E]">2,570+</div>
-              <div className="text-[10.5px] font-mono uppercase text-[#4A5D54] mt-1">
+              <div className="font-serif text-[30px] leading-none text-white">2,570+</div>
+              <div className="text-[10.5px] font-mono uppercase text-white/65 mt-1">
                 Students Reached
               </div>
             </div>
             <div>
-              <div className="font-serif text-[30px] leading-none text-[#0D6B48]">35+</div>
-              <div className="text-[10.5px] font-mono uppercase text-[#4A5D54] mt-1">
+              <div className="font-serif text-[30px] leading-none text-amber-300">35+</div>
+              <div className="text-[10.5px] font-mono uppercase text-white/65 mt-1">
                 Scholarships Given
               </div>
             </div>

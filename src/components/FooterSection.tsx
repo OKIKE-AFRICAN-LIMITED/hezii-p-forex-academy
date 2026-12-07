@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Phone, Mail, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../data/academy';
+import { supabase } from '../lib/supabase';
 import { BrandMark } from './Navbar';
 
 interface FooterSectionProps {
@@ -14,9 +15,14 @@ export function FooterSection({ onOpenApply }: FooterSectionProps) {
   const [briefEmail, setBriefEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
     if (!briefEmail.trim()) return;
+    if (supabase) {
+      await supabase
+        .from('newsletter_subscribers')
+        .upsert({ email: briefEmail.trim().toLowerCase() }, { onConflict: 'email' });
+    }
     setSubscribed(true);
     setBriefEmail('');
   };
