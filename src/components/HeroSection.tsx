@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Layers, Activity } from 'lucide-react';
 import { SITE_CONFIG } from '../data/academy';
 import { InstitutionalChart } from './InstitutionalChart';
@@ -8,9 +9,9 @@ interface HeroSectionProps {
 
 const KEY_METRICS = [
   {
-    value: '4 Phases',
+    value: '3 Levels',
     label: 'Structured Syllabus',
-    detail: 'Foundations to Live Execution',
+    detail: '10 Modules · 43 Lessons',
   },
   {
     value: '≤ 1.0%',
@@ -65,12 +66,12 @@ export function HeroSection({ onOpenApply }: HeroSectionProps) {
                 Apply for Executive Cohort
                 <ArrowRight className="w-4 h-4 text-emerald-300" />
               </button>
-              <a
-                href="#risk-calculator"
+              <Link
+                to="/risk-desk"
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F2F5F1] text-[#062C1E] border border-[#C8D5CC] text-[14px] font-medium px-6 py-3.5 rounded-[3px] transition-colors"
               >
                 Open Lot & Risk Calculator
-              </a>
+              </Link>
             </div>
 
             {/* Quiet Institutional Standards Strip */}

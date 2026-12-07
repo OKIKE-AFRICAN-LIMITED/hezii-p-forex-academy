@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, ArrowUpRight } from 'lucide-react';
 import { METHODOLOGY_PILLARS } from '../data/academy';
 
@@ -115,12 +116,12 @@ export function MethodologySection() {
                   {active.metricValue}
                 </div>
               </div>
-              <a
-                href="#curriculum"
+              <Link
+                to="/courses"
                 className="text-[13px] font-medium text-[#062C1E] hover:text-[#0D6B48] underline underline-offset-4"
               >
                 See how this maps to the syllabus →
-              </a>
+              </Link>
             </div>
           </div>
         </div>

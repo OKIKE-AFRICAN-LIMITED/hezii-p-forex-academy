@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/academy';
 import { BrandMark } from './Navbar';
@@ -40,12 +41,12 @@ export function FooterSection({ onOpenApply }: FooterSectionProps) {
               Submit Cohort Application
               <ArrowRight className="w-4 h-4" />
             </button>
-            <a
-              href="#curriculum"
+            <Link
+              to="/courses"
               className="inline-flex items-center gap-2 border border-white/25 hover:border-white/50 text-white text-[14px] font-medium px-6 py-3.5 rounded-[3px] transition-colors"
             >
               Review Syllabus
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -71,11 +72,12 @@ export function FooterSection({ onOpenApply }: FooterSectionProps) {
             Academy
           </div>
           <ul className="space-y-2.5 text-[13.5px] text-white/70">
-            <li><a href="#methodology" className="hover:text-white transition-colors">Methodology</a></li>
-            <li><a href="#curriculum" className="hover:text-white transition-colors">12-Week Syllabus</a></li>
-            <li><a href="#risk-calculator" className="hover:text-white transition-colors">Risk Calculator</a></li>
-            <li><a href="#mentorship" className="hover:text-white transition-colors">Mentorship Tiers</a></li>
-            <li><a href="#results" className="hover:text-white transition-colors">Alumni Reports</a></li>
+            <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+            <li><Link to="/courses" className="hover:text-white transition-colors">Course Syllabus</Link></li>
+            <li><Link to="/methodology" className="hover:text-white transition-colors">Methodology</Link></li>
+            <li><Link to="/risk-desk" className="hover:text-white transition-colors">Risk Calculator</Link></li>
+            <li><Link to="/mentorship" className="hover:text-white transition-colors">Mentorship Tiers</Link></li>
+            <li><Link to="/results" className="hover:text-white transition-colors">Alumni Reports & FAQ</Link></li>
           </ul>
         </div>
 

@@ -1,5 +1,6 @@
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/academy';
 
 interface NavbarProps {
@@ -7,12 +8,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Methodology', href: '#methodology' },
-  { label: 'Curriculum', href: '#curriculum' },
-  { label: 'Risk Desk', href: '#risk-calculator' },
-  { label: 'Mentorship', href: '#mentorship' },
-  { label: 'Results', href: '#results' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Home', to: '/', end: true },
+  { label: 'Courses', to: '/courses', end: false },
+  { label: 'Methodology', to: '/methodology', end: true },
+  { label: 'Risk Desk', to: '/risk-desk', end: true },
+  { label: 'Mentorship', to: '/mentorship', end: true },
+  { label: 'Results & FAQ', to: '/results', end: true },
 ];
 
 export function BrandMark({ dark = false }: { dark?: boolean }) {
@@ -67,31 +68,38 @@ export function Navbar({ onOpenApply }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#FAFBF9]/95 backdrop-blur-md border-b border-[#DCE4DE]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
-        <a href="#" className="focus:outline-none">
+        <Link to="/" className="focus:outline-none">
           <BrandMark />
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[13px] font-medium text-[#2F4239] hover:text-[#062C1E] transition-colors tracking-wide"
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.end}
+              className={({ isActive }) =>
+                `text-[13px] font-medium transition-colors tracking-wide pb-0.5 border-b-2 ${
+                  isActive
+                    ? 'text-[#062C1E] border-[#0D6B48] font-semibold'
+                    : 'text-[#2F4239] border-transparent hover:text-[#062C1E]'
+                }`
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
         {/* Actions */}
         <div className="hidden lg:flex items-center gap-3">
-          <a
-            href="#curriculum"
+          <Link
+            to="/courses"
             className="text-[13px] font-medium text-[#062C1E] px-3.5 py-2 hover:bg-[#EDF2EE] rounded-[3px] transition-colors"
           >
-            Syllabus
-          </a>
+            Course Portal
+          </Link>
           <button
             type="button"
             onClick={() => onOpenApply('cohort')}
@@ -118,14 +126,19 @@ export function Navbar({ onOpenApply }: NavbarProps) {
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#DCE4DE] bg-[#FAFBF9] px-4 sm:px-6 py-5 space-y-1">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.end}
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 text-[15px] font-medium text-[#0B1712] border-b border-[#DCE4DE]/60"
+              className={({ isActive }) =>
+                `block py-2.5 text-[15px] font-medium border-b border-[#DCE4DE]/60 ${
+                  isActive ? 'text-[#0D6B48] font-semibold' : 'text-[#0B1712]'
+                }`
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
           <div className="pt-4 flex flex-col gap-2.5">
             <button

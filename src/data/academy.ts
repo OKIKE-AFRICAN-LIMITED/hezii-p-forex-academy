@@ -107,117 +107,165 @@ export const METHODOLOGY_PILLARS: MethodologyPillar[] = [
   },
 ];
 
-export interface CurriculumPhase {
-  phase: string;
-  duration: string;
+export interface CurriculumLesson {
+  number: number;
   title: string;
-  level: string;
-  summary: string;
-  modules: {
-    code: string;
-    name: string;
-    topics: string[];
-  }[];
 }
 
-export const CURRICULUM_PHASES: CurriculumPhase[] = [
+export interface CurriculumModule {
+  code: string;
+  name: string;
+  lessons: CurriculumLesson[];
+}
+
+export interface CurriculumLevel {
+  id: string;
+  code: string;
+  title: string;
+  moduleRange: string;
+  lessonRange: string;
+  lessonCount: number;
+  summary: string;
+  modules: CurriculumModule[];
+}
+
+export const CURRICULUM_LEVELS: CurriculumLevel[] = [
   {
-    phase: 'Phase 01',
-    duration: 'Weeks 1 – 2',
-    title: 'Market Mechanics & Capital Foundations',
-    level: 'Foundational',
+    id: 'beginner',
+    code: 'Level 01',
+    title: 'Beginners Level Courses',
+    moduleRange: 'Modules 1 – 4',
+    lessonRange: 'Lessons 01 – 19',
+    lessonCount: 19,
     summary:
-      'Eliminate misconceptions and establish professional operational literacy across currency pairs, market sessions, broker execution mechanics, and precise lot sizing.',
+      'Build rock-solid market literacy from first principles—covering Forex market structure, pips, lot sizing, leverage, MT4/MT5 execution, and core technical analysis.',
     modules: [
       {
-        code: 'M1.1',
-        name: 'Foreign Exchange Architecture',
-        topics: ['Interbank liquidity & market participants', 'Major, minor & Gold (XAU/USD) characteristics', 'Session overlaps: Asia, London, New York'],
+        code: 'Module 01',
+        name: 'Introduction to Forex',
+        lessons: [
+          { number: 1, title: 'Introduction to Forex Trading' },
+          { number: 2, title: 'History of Forex' },
+          { number: 3, title: 'Types of Forex Markets' },
+          { number: 4, title: 'Forex Market Structure' },
+        ],
       },
       {
-        code: 'M1.2',
-        name: 'Lot Sizing, Pips & Margin Mechanics',
-        topics: ['Standard, mini, micro & nano lot precision', 'Calculating exact pip value across quote currencies', 'Leverage, margin calls & swap management'],
+        code: 'Module 02',
+        name: 'Trading Basics',
+        lessons: [
+          { number: 5, title: 'Currency Pairs' },
+          { number: 6, title: 'Pips and Pipettes' },
+          { number: 7, title: 'Lot Size and Position Sizing' },
+          { number: 8, title: 'Margin and Leverage' },
+        ],
       },
       {
-        code: 'M1.3',
-        name: 'Execution Infrastructure',
-        topics: ['Order types: market, limit, stop & OCO brackets', 'Spreads, slippage & institutional broker selection', 'Charting workspace & TradingView configuration'],
+        code: 'Module 03',
+        name: 'Trading Platforms and Tools',
+        lessons: [
+          { number: 9, title: 'Introduction to MetaTrader 4 (MT4) and MetaTrader 5 (MT5)' },
+          { number: 10, title: 'How to Use MT4 and MT5' },
+          { number: 11, title: 'Other Trading Platforms and Tools' },
+        ],
+      },
+      {
+        code: 'Module 04',
+        name: 'Technical Analysis',
+        lessons: [
+          { number: 12, title: 'Introduction to Technical Analysis' },
+          { number: 13, title: 'Chart Types and Time Frames' },
+          { number: 14, title: 'Trend Lines and Trend Channels' },
+          { number: 15, title: 'Support and Resistance Levels' },
+          { number: 16, title: 'Supply and Demand Levels' },
+          { number: 17, title: 'Candlesticks' },
+          { number: 18, title: 'Zones' },
+          { number: 19, title: 'Breakout / Pullbacks' },
+        ],
       },
     ],
   },
   {
-    phase: 'Phase 02',
-    duration: 'Weeks 3 – 5',
-    title: 'Institutional Technical Analysis & Price Action',
-    level: 'Intermediate',
+    id: 'intermediate',
+    code: 'Level 02',
+    title: 'Intermediate Level Courses',
+    moduleRange: 'Modules 5 – 7',
+    lessonRange: 'Lessons 20 – 33',
+    lessonCount: 14,
     summary:
-      'Build a clean, uncluttered price-action lens rooted in market structure, liquidity engineering, key supply/demand zones, and multi-timeframe alignment.',
+      'Transition from foundational chart reading into structured trading strategies, disciplined risk management, and high-probability price patterns and key levels.',
     modules: [
       {
-        code: 'M2.1',
-        name: 'Multi-Timeframe Market Structure',
-        topics: ['Swing structure vs. internal structure mapping', 'Break of Structure (BOS) & Change of Character', 'Top-down narrative from Weekly down to M15'],
+        code: 'Module 05',
+        name: 'Trading Strategies',
+        lessons: [
+          { number: 20, title: 'Introduction to Trading Strategies' },
+          { number: 21, title: 'Trend Following Strategies' },
+          { number: 22, title: 'Range Trading Strategies' },
+          { number: 23, title: 'Scalping Strategies' },
+          { number: 24, title: 'Day Trading Strategies' },
+          { number: 25, title: 'Swing Trading Strategies' },
+        ],
       },
       {
-        code: 'M2.2',
-        name: 'Liquidity & Price Delivery',
-        topics: ['External vs. internal liquidity pools', 'Stop hunts, inducement traps & session sweeps', 'Imbalances, Fair Value Gaps & high-probability POIs'],
+        code: 'Module 06',
+        name: 'Risk Management',
+        lessons: [
+          { number: 26, title: 'Introduction to Risk Management' },
+          { number: 27, title: 'Position Sizing and Risk-Reward Ratios' },
+          { number: 28, title: 'Stop-Loss and Take-Profit Orders' },
+          { number: 29, title: 'Risk Management Strategies' },
+        ],
       },
       {
-        code: 'M2.3',
-        name: 'Candlestick Anatomy & Entry Confirmation',
-        topics: ['Institutional displacement vs. retail noise', 'Refined entry triggers on LTF without over-optimizing', 'Dynamic invalidation & structural stop placement'],
+        code: 'Module 07',
+        name: 'Advanced Trading Topics',
+        lessons: [
+          { number: 30, title: 'Candlestick Patterns' },
+          { number: 31, title: 'Chart Patterns' },
+          { number: 32, title: 'Psychology Levels' },
+          { number: 33, title: 'Key Levels' },
+        ],
       },
     ],
   },
   {
-    phase: 'Phase 03',
-    duration: 'Weeks 6 – 8',
-    title: 'Macro Catalysts, Risk Engineering & Strategy',
-    level: 'Advanced',
+    id: 'advanced',
+    code: 'Level 03',
+    title: 'Advanced Level Courses',
+    moduleRange: 'Modules 8 – 10',
+    lessonRange: 'Lessons 34 – 43',
+    lessonCount: 10,
     summary:
-      'Synthesize fundamental drivers with quantitative risk management to assemble a documented, backtested trading playbook tailored to your schedule.',
+      'Master trading psychology, advanced risk architecture, account scaling, investor and prop-firm trading protocols, and graduate with a complete personal trading plan.',
     modules: [
       {
-        code: 'M3.1',
-        name: 'Macroeconomic Drivers & News Risk',
-        topics: ['Reading CPI, NFP, GDP & central bank rate decisions', 'DXY & bond yield correlation with EUR/USD & Gold', 'Navigating high-impact volatility windows safely'],
+        code: 'Module 08',
+        name: 'Trading Psychology',
+        lessons: [
+          { number: 34, title: 'Introduction to Trading Psychology' },
+          { number: 35, title: 'Emotional Control and Discipline' },
+          { number: 36, title: 'Risk Tolerance and Confidence' },
+          { number: 37, title: 'Mindset and Motivation' },
+        ],
       },
       {
-        code: 'M3.2',
-        name: 'Institutional Risk & Drawdown Control',
-        topics: ['Position sizing models & expectancy math', 'Drawdown recovery tiers & daily equity locks', 'Trade management: breakeven rules & scaling out'],
+        code: 'Module 09',
+        name: 'Advanced Risk Management & Trading Strategies',
+        lessons: [
+          { number: 38, title: 'Advanced Risk Management Strategies' },
+          { number: 39, title: 'Advanced Trading Strategies' },
+          { number: 40, title: 'How to Scale Up Small Accounts' },
+          { number: 41, title: 'How to Trade for Investors and Firms' },
+          { number: 42, title: 'How to Trade Prop Firms' },
+        ],
       },
       {
-        code: 'M3.3',
-        name: 'Playbook Construction & Backtesting',
-        topics: ['Defining 2–3 A+ setups with strict entry checklists', '100-trade statistical backtesting protocol', 'Building a personal operational trading plan'],
-      },
-    ],
-  },
-  {
-    phase: 'Phase 04',
-    duration: 'Weeks 9 – 12',
-    title: 'Live Desk Execution & Funded Readiness',
-    level: 'Mastery',
-    summary:
-      'Transition from theory to live execution alongside Hezii P mentors during London and New York sessions, culminating in rigorous journal audits and capital scaling.',
-    modules: [
-      {
-        code: 'M4.1',
-        name: 'Live Market Breakdown & Execution',
-        topics: ['Weekly Sunday institutional market outlook', 'Live London & New York killzone sessions', 'Real-time case studies on EUR/USD, GBP/USD & XAU/USD'],
-      },
-      {
-        code: 'M4.2',
-        name: 'Psychology & Behavioral Auditing',
-        topics: ['Eliminating FOMO, revenge trading & hesitation', 'Weekly mentor review of student trade journals', 'Consistency scorecards & equity curve analysis'],
-      },
-      {
-        code: 'M4.3',
-        name: 'Scaling Capital & Prop Firm Protocols',
-        topics: ['Passing funded evaluations without over-leveraging', 'Managing live personal & funded accounts long-term', 'Compounding & payout withdrawal discipline'],
+        code: 'Module 10',
+        name: 'Final Project',
+        lessons: [
+          { number: 43, title: 'Final Project: Develop a Trading Plan and Strategy' },
+        ],
       },
     ],
   },
@@ -247,7 +295,7 @@ export const MENTORSHIP_TIERS: MentorshipTier[] = [
     description:
       'The complete Hezii P institutional syllabus, structured workbooks, and quantitative risk templates for disciplined independent study.',
     deliverables: [
-      'Full 4-Phase HD curriculum (48+ structured lessons)',
+      'Full 3-Level HD curriculum (10 modules · 43 lessons)',
       'Downloadable Hezii P Institutional Playbook & PDFs',
       'Lot-size, risk & journal spreadsheets',
       'Recorded trade breakdown archive (FX & XAU/USD)',
@@ -316,7 +364,7 @@ export const STUDENT_CASES: StudentCase[] = [
     cohort: 'Cohort IV Graduate',
     focus: 'EUR/USD & GBP/USD',
     quote:
-      'Before Hezii P, I jumped between five indicator strategies and blew two accounts over-leveraging Gold. The Phase 1 lot-sizing framework and top-down structure completely slowed my decision-making down. I now take 3–4 planned trades a week with calm execution.',
+      'Before Hezii P, I jumped between five indicator strategies and blew two accounts over-leveraging Gold. The Module 2 lot-sizing framework and top-down structure completely slowed my decision-making down. I now take 3–4 planned trades a week with calm execution.',
     outcomeLabel: 'Milestone Achieved',
     outcomeValue: '$100K Funded Account · 0.75% Risk',
   },
@@ -355,7 +403,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do I need prior trading experience before enrolling?',
     answer:
-      'No. Phase 01 starts from first principles—covering currency market mechanics, lot sizes, pip calculations, and order execution—before progressing into institutional market structure, macroeconomic drivers, and live session execution.',
+      'No. The Beginners Level (Modules 1–4) starts from first principles—covering Forex market structure, currency pairs, pips, lot sizing, leverage, MT4/MT5 platforms, and core technical analysis—before progressing through Intermediate strategies and Advanced mastery.',
   },
   {
     question: 'Is Hezii P Forex Academy a signal group or an education platform?',
@@ -375,7 +423,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Does the academy prepare students for proprietary trading firm evaluations?',
     answer:
-      'Yes. Phase 03 and Phase 04 specifically address drawdown math, consistency rules, and risk-per-trade pacing designed to help traders navigate modern prop-firm evaluations responsibly without gambling.',
+      'Yes. The Advanced Level (Modules 8–10) specifically covers trading psychology, scaling small accounts, trading for investors and firms, prop-firm protocols, and a final project where you build your own complete trading plan and strategy.',
   },
   {
     question: 'Can I upgrade from the Academy Curriculum to Live Mentorship later?',
