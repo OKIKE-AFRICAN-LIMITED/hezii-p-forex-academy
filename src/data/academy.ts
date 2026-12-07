@@ -1,14 +1,21 @@
 export const SITE_CONFIG = {
-  brandName: 'Hezii P Forex Academy',
-  shortName: 'HEZII P',
-  tagline: 'Institutional Currency & Gold Trading Education',
+  brandName: 'Hezii_P Forex Academy',
+  shortName: 'HEZII_P',
+  foundedYear: 2022,
+  tagline: 'Institutional Currency, Mentorship & Trading Education Ecosystem',
   cohortLabel: 'Q1 / Q2 Cohort Intake Open',
   email: 'admissions@heziipforex.com',
-  deskHours: 'London & New York Sessions (07:00 – 17:00 UTC)',
-  location: 'Global Online Desk · Physical Workshops by Cohort',
+  phone: '09122788888',
+  phoneHref: 'tel:+2349122788888',
+  whatsappUrl: 'https://wa.me/2349122788888',
+  whatsappLabel: 'Message Hezii_P Forex Academy on WhatsApp',
+  officeAddress: 'Suite 402, Institutional Trading Plaza, Victoria Island, Lagos, Nigeria',
+  deskHours: 'Mon – Fri: 08:00 – 18:00 WAT · London & NY Live Desk',
+  location: 'Global Online Desk · Physical Workshops & Campus Tours',
   socials: {
-    telegram: 'https://t.me/heziipforexacademy',
-    instagram: 'https://instagram.com/heziipforex',
+    telegram: 'https://t.me/hezii_pfxcommunity',
+    instagram: 'https://www.instagram.com/iamhezii_p?igsh=MTE3djczazR0MG8zdQ==',
+    whatsapp: 'https://wa.me/2349122788888',
     youtube: 'https://youtube.com/@heziipforex',
     x: 'https://x.com/heziipforex',
   },
@@ -125,7 +132,13 @@ export interface CurriculumLevel {
   moduleRange: string;
   lessonRange: string;
   lessonCount: number;
+  duration: string;
+  price: string;
+  priceUsd: number;
   summary: string;
+  overview: string;
+  requirements: string[];
+  benefits: string[];
   modules: CurriculumModule[];
 }
 
@@ -137,8 +150,25 @@ export const CURRICULUM_LEVELS: CurriculumLevel[] = [
     moduleRange: 'Modules 1 – 4',
     lessonRange: 'Lessons 01 – 19',
     lessonCount: 19,
+    duration: '4 Weeks (Self-Paced or Cohort)',
+    price: '$149',
+    priceUsd: 149,
     summary:
       'Build rock-solid market literacy from first principles—covering Forex market structure, pips, lot sizing, leverage, MT4/MT5 execution, and core technical analysis.',
+    overview:
+      'Designed for complete newcomers and self-taught traders who want to eliminate guesswork. You will master currency mechanics, broker platforms (MT4/MT5), and institutional chart reading from the ground up.',
+    requirements: [
+      'No prior trading or finance background required',
+      'Laptop, tablet, or smartphone with internet access',
+      'Willingness to dedicate 4–5 hours per week to practice',
+    ],
+    benefits: [
+      'Lifetime access to all 19 structured HD video lessons',
+      'MT4/MT5 setup templates & TradingView workspace presets',
+      'Downloadable Pips, Lot Size & Margin cheat sheets',
+      'Access to Hezii_P Beginner Student Community & Q&A',
+      'Verified Level 01 Certificate of Completion',
+    ],
     modules: [
       {
         code: 'Module 01',
@@ -192,8 +222,25 @@ export const CURRICULUM_LEVELS: CurriculumLevel[] = [
     moduleRange: 'Modules 5 – 7',
     lessonRange: 'Lessons 20 – 33',
     lessonCount: 14,
+    duration: '4 Weeks (Strategy & Risk Lab)',
+    price: '$249',
+    priceUsd: 249,
     summary:
       'Transition from foundational chart reading into structured trading strategies, disciplined risk management, and high-probability price patterns and key levels.',
+    overview:
+      'Built for traders who understand the basics yet struggle with consistency. Learn trend-following, range, scalping, day, and swing strategies backed by institutional risk-reward engineering.',
+    requirements: [
+      'Completion of Level 01 or basic knowledge of MT4/MT5 & candlesticks',
+      'Demo trading account for guided strategy execution drills',
+      'Commitment to journaling every practice trade',
+    ],
+    benefits: [
+      'Complete 14-lesson Intermediate Strategy & Risk curriculum',
+      'Hezii_P Institutional Risk & Position Sizing Excel workbook',
+      'Annotated Candlestick & Chart Pattern visual playbook (PDF)',
+      'Weekly recorded London & New York chart breakdown sessions',
+      'Verified Level 02 Certificate of Completion',
+    ],
     modules: [
       {
         code: 'Module 05',
@@ -236,8 +283,25 @@ export const CURRICULUM_LEVELS: CurriculumLevel[] = [
     moduleRange: 'Modules 8 – 10',
     lessonRange: 'Lessons 34 – 43',
     lessonCount: 10,
+    duration: '4 Weeks + Capstone Playbook Review',
+    price: '$399',
+    priceUsd: 399,
     summary:
       'Master trading psychology, advanced risk architecture, account scaling, investor and prop-firm trading protocols, and graduate with a complete personal trading plan.',
+    overview:
+      'Our flagship mastery track preparing serious operators for live capital scaling, prop-firm evaluations, and managing investor funds—culminating in a mentor-graded Final Project.',
+    requirements: [
+      'Completion of Level 02 or minimum 3 months active chart experience',
+      'Trading journal with at least 20 historical demo or live trades',
+      'Readiness to complete and defend the Module 10 Final Project',
+    ],
+    benefits: [
+      'All 10 Advanced Mastery lessons + Prop Firm Blueprint',
+      'Small-account scaling roadmap & investor capital pitch templates',
+      'Direct instructor audit on your Module 10 Trading Plan',
+      'Priority access to Hezii_P Live Execution Desk & Alumni Network',
+      'Verified Hezii_P Master Trader Certificate (QR-Verifiable)',
+    ],
     modules: [
       {
         code: 'Module 08',

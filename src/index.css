@@ -39,6 +39,63 @@
       linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     background-size: 64px 64px;
   }
+
+  /* Global Institutional Dark Mode */
+  html.dark {
+    background-color: #07130E;
+    color: #E6F0EB;
+    color-scheme: dark;
+  }
+
+  html.dark body {
+    background-color: #07130E;
+    color: #E6F0EB;
+  }
+
+  html.dark .bg-arch-grid {
+    background-color: #091812;
+    background-image:
+      linear-gradient(to right, rgba(52, 211, 153, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(52, 211, 153, 0.06) 1px, transparent 1px);
+  }
+
+  html.dark .bg-\[\#FAFBF9\],
+  html.dark .bg-\[\#FAFBF9\]\/95 {
+    background-color: #081510 !important;
+  }
+
+  html.dark .bg-white {
+    background-color: #0D1F18 !important;
+  }
+
+  html.dark .bg-\[\#F1F5F2\],
+  html.dark .bg-\[\#EDF2EE\],
+  html.dark .bg-\[\#EDF5F0\],
+  html.dark .bg-\[\#F2F5F1\],
+  html.dark .bg-\[\#F5F8F6\] {
+    background-color: #122920 !important;
+  }
+
+  html.dark .border-\[\#DCE4DE\],
+  html.dark .border-\[\#EDF2EE\],
+  html.dark .border-\[\#C8D5CC\] {
+    border-color: #1B392C !important;
+  }
+
+  html.dark .text-\[\#062C1E\],
+  html.dark .text-\[\#0B1712\] {
+    color: #F0F7F4 !important;
+  }
+
+  html.dark .text-\[\#2F4239\],
+  html.dark .text-\[\#3F5249\],
+  html.dark .text-\[\#4A5D54\] {
+    color: #9EB5AA !important;
+  }
+
+  html.dark .text-\[\#0D6B48\] {
+    color: #34D399 !important;
+  }
 }
 
 @keyframes ticker-scroll {

@@ -16,40 +16,40 @@ interface HomePageProps {
 
 const PLATFORM_SECTIONS = [
   {
-    code: '01 / FRAMEWORK',
-    title: 'Institutional Methodology',
+    code: '01 / MENTORSHIP',
+    title: 'Practical Mentorship & Live Desk',
     description:
-      'Explore our 4-pillar trading framework covering market structure, macro alignment, risk architecture, and execution psychology.',
-    to: '/methodology',
-    cta: 'Explore Methodology',
-    icon: Compass,
-  },
-  {
-    code: '02 / TOOLS',
-    title: 'Quantitative Risk Desk',
-    description:
-      'Calculate exact lot sizes, pip values, and maximum drawdown exposure across EUR/USD, GBP/USD, and Spot Gold.',
-    to: '/risk-desk',
-    cta: 'Open Risk Calculator',
-    icon: Calculator,
-  },
-  {
-    code: '03 / COHORTS',
-    title: 'Mentorship & Admissions',
-    description:
-      'Compare self-directed curriculum access, 12-week Executive Cohort live trading sessions, and Private Desk 1-on-1 coaching.',
+      'Weekly live London & New York sessions, 1-on-1 coaching, graded trading journals, accountability, and QR-verified graduation certificates.',
     to: '/mentorship',
-    cta: 'View Mentorship Tiers',
+    cta: 'Explore Mentorship',
     icon: GraduationCap,
   },
   {
-    code: '04 / TRACK RECORD',
-    title: 'Alumni Results & FAQ',
+    code: '02 / SIGNALS DESK',
+    title: 'Institutional FX & Gold Signals',
     description:
-      'Read audited student milestones from funded traders and review common questions before applying for the next intake.',
-    to: '/results',
-    cta: 'Read Alumni Reports',
+      'High-conviction trade setups with exact Entry, Stop Loss, multi-tier Take Profit, risk management notes, and transparent performance tracking.',
+    to: '/signals',
+    cta: 'View Signals Desk',
+    icon: Compass,
+  },
+  {
+    code: '03 / CAMPUS MOVEMENT',
+    title: 'University Campus Tour',
+    description:
+      'Discover our nationwide university movement—past campus tours, upcoming universities, videos, student testimonials, sponsors, and free QR passes.',
+    to: '/campus-tour',
+    cta: 'Explore Campus Tour',
     icon: Award,
+  },
+  {
+    code: '04 / TOOLS & PORTAL',
+    title: 'Risk Calculator, Events & Portals',
+    description:
+      'Access our Quantitative Risk Desk, upcoming summits with live countdowns, Student Dashboard, Affiliate Program, and Certificate Verification.',
+    to: '/risk-desk',
+    cta: 'Open Risk Calculator',
+    icon: Calculator,
   },
 ];
 
